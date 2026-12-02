@@ -36,29 +36,15 @@ footer{border-top:2px solid var(--mist);padding:28px 0;color:var(--slate);font-s
 </head>
 <body>
 
-<header>
-  <div class="wrap">
-    <a class="brand" href="/">Ferry Goblin</a>
-    <a class="back" href="/">← Back to site</a>
-  </div>
-</header>
 
 <main>
 <div class="wrap">
 
-<!--
-  TODO before publishing:
-  1. Replace every highlighted [bracketed] item (class="fill") with your real details, or delete it if it doesn't apply.
-  2. This policy was drafted from assumptions about what the app collects. Check each section against how the app really works.
-  3. Make sure your App Store Connect "App Privacy" answers match this page exactly.
-  4. Have a lawyer review it. It is a template, not legal advice.
--->
-
 <h1>Privacy Policy</h1>
-<p class="meta">Effective November 29, 2026</p>
+<p class="meta">Effective December 2, 2026</p>
 
 <div class="summary">
-  <b>The short version:</b> Ferry Goblin collects only what it needs to tell you when to leave for your ferry. We don't sell your data, we don't show ads, and we don't track you across other companies' apps or websites.
+  <b>The short version:</b> Ferry Goblin collects only what it needs to tell you when to leave for your ferry. We don't sell your data, we don't show ads, we don't track you across other companies' apps or websites, and the app never reads your location.
 </div>
 
 <p>This Privacy Policy explains what information the Ferry Goblin app and the website at FerryGoblin.com (together, the "Service") collect, how it is used, who it is shared with, and the choices you have. "We" and "us" mean Ferry Goblin LLC, the developer of Ferry Goblin. Our <a href="/terms.html">Terms of Service</a> also apply.</p>
@@ -67,19 +53,14 @@ footer{border-top:2px solid var(--mist);padding:28px 0;color:var(--slate);font-s
 <table>
   <tr><th>What</th><th>Why</th><th>Optional?</th></tr>
   <tr>
-    <td><b>Location.</b> If you allow it, your device's location while the app is open. <span class="fill">[Confirm: remove "while the app is open" or add background use if the app tracks location during an active trip.]</span></td>
-    <td>To estimate your drive to the ferry terminal and your leave-by time.</td>
-    <td>Yes. You can say no or change this any time in iOS Settings. Without location you can enter a starting point yourself. <span class="fill">[Confirm this fallback exists.]</span></td>
-  </tr>
-  <tr>
     <td><b>Your trips.</b> The routes, sailings, terminals, days and reminder preferences you set up, and your "I caught the boat" / "I missed it" check-ins. These are stored on your device and on our server.</td>
     <td>To run Ferry Watch, which monitors your saved trips around the clock for delays and cancellations and sends your leave reminders and alerts even when the app is closed.</td>
     <td>Needed for trips and alerts to work. You can delete a trip at any time.</td>
   </tr>
   <tr>
-    <td><b>Account information (optional).</b> If you choose to create an account: your email address (or the private relay address Apple gives you, if you use Sign in with Apple), a sign-in credential, and an account ID. <span class="fill">[Confirm which sign-in methods the app offers.]</span></td>
-    <td>To let you sign in, and to keep your saved trips available if you change phones or reinstall the app. <span class="fill">[Confirm: syncing saved trips is what the account does.]</span></td>
-    <td>Yes. You can use Ferry Goblin without an account.</td>
+    <td><b>Anonymous device ID.</b> A random identifier the app creates on your iPhone. It carries no name, email or anything that identifies you.</td>
+    <td>To sync your saved trips with our watch server, and to address your notifications to your phone.</td>
+    <td>Needed for Ferry Watch and alerts to work. "Delete account" in the app erases it.</td>
   </tr>
   <tr>
     <td><b>Notification permission and device token.</b> If you allow notifications, a device identifier Apple provides so a notification can reach your phone. We store it on our server together with your trips.</td>
@@ -92,18 +73,13 @@ footer{border-top:2px solid var(--mist);padding:28px 0;color:var(--slate);font-s
     <td>Only if you tip.</td>
   </tr>
   <tr>
-    <td><b>Basic technical information.</b> App version, device model and iOS version, and error or crash information. <span class="fill">[Confirm: delete if you don't collect any.]</span></td>
-    <td>To keep the app working and fix bugs.</td>
-    <td>Collected automatically.</td>
-  </tr>
-  <tr>
     <td><b>Information you send us.</b> Your email address and anything you write when you contact us or join the early access list.</td>
     <td>To reply to you and send launch news.</td>
     <td>Yes.</td>
   </tr>
 </table>
-<p>Creating an account is optional, and the core features work without one.</p>
-<p>We don't collect your contacts, photos, microphone, health data, or advertising identifier.</p>
+<p>Ferry Goblin has no accounts and asks for no sign-in.</p>
+<p>We don't collect your location, contacts, photos, microphone, health data, or advertising identifier. The places in your trips are the ones you type or pick yourself.</p>
 
 <h2>2. How we use information</h2>
 <ul>
@@ -118,28 +94,25 @@ footer{border-top:2px solid var(--mist);padding:28px 0;color:var(--slate);font-s
 <h2>3. Who we share information with</h2>
 <p>We share information only with service providers who help us run the Service, and only as needed for them to do that:</p>
 <ul>
-  <li><b>Ferry and traffic data providers.</b> To get traffic and ferry information, the app sends requests that can include your starting point (or location) and your destination terminal to Washington State Ferries (WSDOT) data services, which supply schedules, vessel positions and service notices, car space and cancellations, and Apple Maps, which draws the map and supplies traffic for driving, rideshare and bus times. These providers have their own privacy policies.</li>
+  <li><b>Ferry and traffic data providers.</b> To get traffic and ferry information, the app sends requests that can include the starting point and destination terminal you chose in the app to Washington State Ferries (WSDOT) data services, which supply schedules, vessel positions and service notices, car space and cancellations, and Apple Maps, which draws the map and supplies traffic for driving, rideshare and bus times. These providers have their own privacy policies.</li>
   <li><b>RevenueCat</b>, which helps us manage tips and purchase receipts. See the <a href="https://www.revenuecat.com/privacy" rel="noopener">RevenueCat Privacy Policy</a>.</li>
   <li><b>Apple</b>, which processes your tips and, if you enable notifications, delivers them through the Apple Push Notification service. Apple's handling of your information is described in <a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple's Privacy Policy</a>.</li>
-  <li><b>Hosting and storage providers</b> that run our Ferry Watch server and store your trips, notification token and any account information, such as <span class="fill">[name your server host and database provider, e.g. Supabase, Firebase, AWS]</span>.</li>
-  <li><span class="fill">[Email list, hosting or analytics providers, if any. Delete this line if none.]</span></li>
+  <li><b>Hosting and storage providers</b> that run our Ferry Watch server and store your trips and notification token, currently Cloudflare.</li>
 </ul>
 <p>We may also disclose information if the law requires it, to protect people's safety or our rights, or as part of a sale or transfer of the app (in which case the new owner would be bound by this policy). We require service providers to protect your information at the same level this policy promises.</p>
 
 <h2>4. How long we keep information</h2>
 <ul>
-  <li><b>Trips, check-ins and notification token:</b> kept on our server for as long as you keep the trip, so Ferry Watch can monitor it. When you delete a trip it's removed from the server. <span class="fill">[Confirm how long you keep data for deleted trips and for people who stop using the app, e.g. "inactive trips are removed after 90 days".]</span></li>
-  <li><b>Account information:</b> kept until you delete your account, after which we remove it within 30 days, except for records we must keep by law.</li>
-  <li><b>Location:</b> used to calculate your estimate and not stored by us after that. <span class="fill">[Confirm.]</span></li>
+  <li><b>Trips, check-ins and notification token:</b> kept on our server for as long as you keep the trip, so Ferry Watch can monitor it. When you delete a trip, it's removed from the server.</li>
+  <li><b>Anonymous device ID and notification token:</b> kept until you use "Delete account" in the app (Account tab), which erases them from our server as well as everything stored on your phone.</li>
   <li><b>Tip purchase records:</b> kept as long as needed for accounting, tax and legal purposes, and to let you restore past tips.</li>
   <li><b>Messages and email list:</b> until you ask us to delete them or unsubscribe.</li>
 </ul>
 
 <h2>5. Your choices and controls</h2>
 <ul>
-  <li><b>Location and notifications:</b> turn off any time in iOS Settings → Ferry Goblin, which also withdraws your consent for that permission.</li>
-  <li><b>Delete your account:</b> if you created an account, you can delete it inside the app <span class="fill">[Account tab → Delete account; confirm this exists, Apple requires it]</span>. That removes your account information and any trips saved to it. You can also email us to ask.</li>
-  <li><b>Delete your data:</b> delete a trip in the app, or delete the app to remove what's stored on your device. To have us delete any data we hold about you, email us at the address below and we'll do so within 45 days, except for records we must keep by law.</li>
+  <li><b>Notifications:</b> turn off any time in iOS Settings → Notifications → Ferry Goblin, which withdraws your consent for that permission.</li>
+  <li><b>Delete your data:</b> Account tab → "Delete account" erases everything stored on your iPhone — alerts, home address, settings, trip history and stats — and tells our server to forget this device. You can also delete a single trip in the app, or delete the app to remove what's stored on your device. To have us delete any data we hold about you, email us at the address below and we'll do so within 45 days, except for records we must keep by law.</li>
   <li><b>Access or correct:</b> ask us what we hold about you, and we'll send it or fix it.</li>
   <li><b>Marketing emails:</b> use the unsubscribe link or email us.</li>
 </ul>
@@ -161,7 +134,7 @@ footer{border-top:2px solid var(--mist);padding:28px 0;color:var(--slate);font-s
 <p>
   Ferry Goblin LLC<br>
   200 Winslow Way W., Ste 370<br>Bainbridge Island, Washington 98110<br>
-  Email: <span class="fill">[hello@ferrygoblin.com]</span>
+  Email: hello@ferrygoblin.com
 </p>
 
 </div>
