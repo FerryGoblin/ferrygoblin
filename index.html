@@ -162,6 +162,17 @@ input[type=email]:focus{outline:3px solid var(--harbor-300)}
 .join .btn:active{box-shadow:0 1px 0 var(--harbor-700)}
 .fine{font-size:.8rem;color:var(--kelp-100);margin-top:16px;font-weight:700}
 
+/* contact form */
+form.contact{display:block;max-width:none;margin:0}
+.contact label{display:block;font-weight:800;margin-bottom:16px}
+.contact input[type=text],.contact input[type=email],.contact textarea{display:block;width:100%;margin-top:6px;padding:14px 16px;border-radius:14px;border:2px solid var(--mist);font:inherit;font-weight:600;color:var(--deep);background:#fff}
+.contact textarea{resize:vertical;min-height:130px}
+.contact input:focus,.contact textarea:focus{outline:3px solid var(--harbor-300);border-color:var(--harbor-500)}
+.contact .btn{background:var(--harbor-500);box-shadow:0 5px 0 var(--harbor-700)}
+.contact .btn:active{box-shadow:0 1px 0 var(--harbor-700)}
+.contact .btn:disabled{opacity:.6;cursor:default}
+.contact .status{margin:14px 0 0;font-weight:700;color:var(--kelp-700)}
+
 footer{padding:34px 0;font-size:.85rem;color:var(--slate);font-weight:600}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer p{max-width:60ch}
@@ -209,6 +220,7 @@ footer p{max-width:60ch}
       <li><a href="#how">How it works</a></li>
       <li><a href="#features">Features</a></li>
       <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
       <li><a class="btn small" href="#join">Early access</a></li>
     </ul>
   </div>
@@ -329,9 +341,9 @@ footer p{max-width:60ch}
 <section id="faq">
   <div class="wrap" style="max-width:760px">
     <h2>Questions</h2>
-    <p class="sub">Quick answers about Ferry Goblin.</p>
+    <p class="sub">Quick answers while we get ready to launch.</p>
     <details class="card"><summary>Which routes does it cover?</summary><p>At launch, Ferry Goblin covers the Seattle–Bainbridge Island, Seattle–Bremerton and Edmonds–Kingston runs. We're starting small and may add more routes later.</p></details>
-    <details class="card"><summary>Which phones will it run on?</summary><p>Ferry Goblin runs on iPhone and is currently in beta on TestFlight. Other platforms haven't been announced yet. Leave your email and you'll hear when it reaches the App Store.</p></details>
+    <details class="card"><summary>Which phones will it run on?</summary><p>Ferry Goblin is being built for iPhone first. Other platforms haven't been announced yet. Leave your email and you'll hear first.</p></details>
     <details class="card"><summary>How much will it cost?</summary><p>Nothing. Ferry Goblin is free. If it saves you a sprint down the ramp, you're welcome to leave a tip to help cover costs and keep the goblin fed and well dressed. Tips are optional and don't unlock anything.</p></details>
     <details class="card"><summary>Is Ferry Goblin an official WSF app?</summary><p>No. Ferry Goblin is an independent app and is not affiliated with or endorsed by Washington State Ferries or WSDOT.</p></details>
   </div>
@@ -350,13 +362,48 @@ footer p{max-width:60ch}
   </div>
 </section>
 
+<section id="contact">
+  <div class="wrap" style="max-width:640px">
+    <h2>Say hello</h2>
+    <p class="sub">Questions, bug reports, route requests or a goblin sighting? Send us a note and we'll get back to you. You can also email <a href="mailto:hello@ferrygoblin.com">hello@ferrygoblin.com</a>.</p>
+    <form class="contact" id="contactForm" action="https://formsubmit.co/hello@ferrygoblin.com" method="POST">
+      <label>Your name<input type="text" name="name" required autocomplete="name"></label>
+      <label>Your email<input type="email" name="email" required autocomplete="email"></label>
+      <label>Message<textarea name="message" rows="5" required></textarea></label>
+      <input type="hidden" name="_subject" value="New message from ferrygoblin.com">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit">Send message</button>
+      <p class="status" id="contactStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
     <p>© 2026 Ferry Goblin · FerryGoblin.com<br>Ferry Goblin is an independent app and is not affiliated with Washington State Ferries or WSDOT. Always confirm sailing times with official sources.</p>
-    <p style="text-align:right"><a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a><br><a href="#top">Back to top ↑</a></p>
+    <p style="text-align:right"><a href="#contact">Contact</a> · <a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a><br><a href="#top">Back to top ↑</a></p>
   </div>
 </footer>
 
+<script>
+// Contact form: sends without leaving the page; falls back to a normal form post if JS or fetch is unavailable.
+(function(){
+  var f=document.getElementById('contactForm');
+  if(!f||!window.fetch||!window.FormData)return;
+  var s=document.getElementById('contactStatus');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var b=f.querySelector('button[type=submit]');
+    b.disabled=true;
+    s.textContent='Sending…';
+    fetch('https://formsubmit.co/ajax/hello@ferrygoblin.com',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
+      .then(function(r){if(!r.ok)throw new Error('bad status');return r.json();})
+      .then(function(){f.reset();s.textContent='Thanks! Your message was sent. We’ll get back to you soon.';b.disabled=false;})
+      .catch(function(){s.innerHTML='Hmm, that didn’t go through. Please email us at <a href="mailto:hello@ferrygoblin.com">hello@ferrygoblin.com</a>.';b.disabled=false;});
+  });
+})();
+</script>
+
 </body>
 </html>
-
