@@ -353,12 +353,16 @@ footer p{max-width:60ch}
   <div class="wrap">
     <h2>Be first on the boat</h2>
     <p class="sub">Leave your email and we'll let you know when Ferry Goblin is ready.</p>
-    <!-- TODO: replace this mailto with your email-list service (Mailchimp, ConvertKit, Formspree, etc.) -->
-    <form action="mailto:hello@ferrygoblin.com" method="post" enctype="text/plain">
-      <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address">
+    <!-- Signups are delivered to hello@ferrygoblin.com by FormSubmit (same service as the contact form). -->
+    <form id="notifyForm" action="https://formsubmit.co/hello@ferrygoblin.com" method="POST">
+      <input type="email" name="email" placeholder="you@example.com" required autocomplete="email" aria-label="Email address">
+      <input type="hidden" name="_subject" value="New launch signup from ferrygoblin.com">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" value="https://ferrygoblin.com/#join">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn" type="submit">Notify me</button>
     </form>
-    <p class="fine">No spam. Just launch news.</p>
+    <p class="fine" id="notifyStatus" role="status" aria-live="polite">No spam. Just launch news.</p>
   </div>
 </section>
 
@@ -401,6 +405,22 @@ footer p{max-width:60ch}
       .then(function(r){if(!r.ok)throw new Error('bad status');return r.json();})
       .then(function(){f.reset();s.textContent='Thanks! Your message was sent. We’ll get back to you soon.';b.disabled=false;})
       .catch(function(){s.innerHTML='Hmm, that didn’t go through. Please email us at <a href="mailto:hello@ferrygoblin.com">hello@ferrygoblin.com</a>.';b.disabled=false;});
+  });
+})();
+// Notify-me form: signs the visitor up in the background, no email app needed.
+(function(){
+  var f=document.getElementById('notifyForm');
+  if(!f||!window.fetch||!window.FormData)return;
+  var s=document.getElementById('notifyStatus');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var b=f.querySelector('button[type=submit]');
+    b.disabled=true;
+    s.textContent='Signing you up…';
+    fetch('https://formsubmit.co/ajax/hello@ferrygoblin.com',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
+      .then(function(r){if(!r.ok)throw new Error('bad status');return r.json();})
+      .then(function(){f.reset();s.textContent='You’re on the list! We’ll email you when Ferry Goblin launches.';b.disabled=false;})
+      .catch(function(){s.innerHTML='Hmm, that didn’t go through. Please email us at <a href="mailto:hello@ferrygoblin.com" style="color:inherit">hello@ferrygoblin.com</a>.';b.disabled=false;});
   });
 })();
 </script>
