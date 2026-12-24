@@ -48,7 +48,7 @@ footer{border-top:2px solid var(--mist);padding:28px 0;color:var(--slate);font-s
 
 
 <h1>Privacy Policy</h1>
-<p class="meta">Effective December 10, 2026</p>
+<p class="meta">Effective December 24, 2026</p>
 
 <div class="summary">
   <b>The short version:</b> Ferry Goblin collects only what it needs to tell you when to leave for your ferry. We don't sell your data, we don't show ads, and we don't track you across other companies' apps or websites.
@@ -60,12 +60,19 @@ footer{border-top:2px solid var(--mist);padding:28px 0;color:var(--slate);font-s
 <table>
   <tr><th>What</th><th>Why</th><th>Optional?</th></tr>
   <tr>
-    <td><b>Your home address and places.</b> The home address and other places you type in. Ferry Goblin doesn't use your device's location (GPS) at all, and never asks for location permission.</td>
+    <td><b>Your location, only while the app is open.</b> If you allow it, the app reads your location in two places, and never in the background:<br>
+      <b>Closest terminal</b> on the Home screen uses your approximate location (about 1 km) to show the next boats from the nearest terminal. The app compares it with the terminal list on your phone, keeps it only in memory, and doesn't save or send it anywhere.<br>
+      <b>Use my current location</b>, when you tap it while setting where a trip starts, reads your precise location once and asks Apple for the street address. If you save the alert, that spot is stored on your phone like a typed address.</td>
+    <td>To show the right boats and to fill in where your trip starts, so you don't have to type it.</td>
+    <td>Yes. iOS asks first, and you can say no or change it any time in iOS Settings → Ferry Goblin → Location. Without it, Home shows the boats for your next trip, and you can search for a starting place instead.</td>
+  </tr>
+  <tr>
+    <td><b>Your home address and places.</b> The home address and other places you type in or set with Use my current location.</td>
     <td>To estimate your trip to and from the ferry terminal and your leave-by time.</td>
     <td>You choose what to enter. It stays on your device and is not sent to our server.</td>
   </tr>
   <tr>
-    <td><b>Your trips.</b> The routes, sailings, days and reminder preferences you set up, and the leave-by times the app works out for them. These are stored on your device, and the upcoming trips are sent to our server. Your "I caught the boat" / "I missed it" check-ins, trip history and stats stay on your device.</td>
+    <td><b>Your trips.</b> The routes, sailings, days, alert names and reminder preferences you set up, the leave-by and travel times the app works out for them, and, for trips that drive to the dock, which WSDOT highway stretches are on the way (so we can watch their traffic). These are stored on your device, and the upcoming trips are sent to our server. Your "I caught the boat" / "I missed it" check-ins, trip history and stats stay on your device.</td>
     <td>To run Ferry Watch, which monitors your saved trips around the clock for delays and cancellations and sends your leave reminders and alerts even when the app is closed.</td>
     <td>Needed for trips and alerts to work. You can delete a trip at any time.</td>
   </tr>
@@ -92,7 +99,7 @@ footer{border-top:2px solid var(--mist);padding:28px 0;color:var(--slate);font-s
 </table>
 <p>Ferry Goblin has no sign-in. You never create a username or password or give us your name to use the app.</p>
 <p>None of the information the app collects is linked to your identity, and none of it is used to track you.</p>
-<p>We don't collect your precise or approximate location, contacts, photos, microphone, health data, or advertising identifier.</p>
+<p>Our server never receives your location, your addresses or the names of your places. We don't collect your contacts, photos, microphone, health data, or advertising identifier.</p>
 
 <h2>2. How we use information</h2>
 <ul>
@@ -107,7 +114,7 @@ footer{border-top:2px solid var(--mist);padding:28px 0;color:var(--slate);font-s
 <h2>3. Who we share information with</h2>
 <p>We share information only with service providers who help us run the Service, and only as needed for them to do that:</p>
 <ul>
-  <li><b>Ferry and traffic data providers.</b> To get traffic and ferry information, the app and our server request schedules, vessel positions, service notices, car space, cancellations and highway traffic from Washington State Ferries and WSDOT data services. These requests contain only routes and terminals, never your address. To search for places and estimate drive, rideshare and bus times, the app sends the addresses you entered and the terminal to Apple Maps. These providers have their own privacy policies.</li>
+  <li><b>Ferry and traffic data providers.</b> To get traffic and ferry information, the app and our server request schedules, vessel positions, service notices, car space, cancellations and highway traffic from Washington State Ferries and WSDOT data services. These requests contain only routes and terminals, never your address. To search for places and estimate drive, rideshare and bus times, the app sends the addresses you entered and the terminal to Apple Maps. When you tap Use my current location, the app sends that location to Apple to look up its street address. These providers have their own privacy policies.</li>
   <li><b>FormSubmit</b>, a form-delivery service that passes messages and early access signups sent through the forms on our website to our email inbox. See <a href="https://formsubmit.co/" rel="noopener">formsubmit.co</a>.</li>
   <li><b>RevenueCat</b>, which helps us manage tips and purchase receipts. See the <a href="https://www.revenuecat.com/privacy" rel="noopener">RevenueCat Privacy Policy</a>.</li>
   <li><b>Apple</b>, which processes your tips and, if you enable notifications, delivers them through the Apple Push Notification service. Apple's handling of your information is described in <a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple's Privacy Policy</a>.</li>
@@ -120,6 +127,7 @@ footer{border-top:2px solid var(--mist);padding:28px 0;color:var(--slate);font-s
 <ul>
   <li><b>Trips:</b> each time the app syncs, it sends your current upcoming trips and replaces the previous list. When you delete a trip it's removed from the server at the next sync, and Ferry Watch stops watching a trip about 30 minutes after its arrival time.</li>
   <li><b>Device ID and notification token:</b> kept on our server while you use the app. If the app hasn't connected to our server for 90 days (for example because you deleted it), we automatically erase your device ID, notification token and trips. To remove them right away, use Delete my account in the app or email us.</li>
+  <li><b>Location:</b> the approximate location for Closest terminal is kept only in memory while the app is open and never saved. A spot you set with Use my current location is kept like any other place.</li>
   <li><b>Home address, places, check-ins and stats:</b> stored only on your device until you delete them or the app.</li>
   <li><b>Tip purchase records:</b> kept as long as needed for accounting, tax and legal purposes, and to let you restore past tips.</li>
   <li><b>Messages and email list:</b> until you ask us to delete them or unsubscribe.</li>
@@ -127,7 +135,7 @@ footer{border-top:2px solid var(--mist);padding:28px 0;color:var(--slate);font-s
 
 <h2>5. Your choices and controls</h2>
 <ul>
-  <li><b>Notifications:</b> turn off any time in iOS Settings → Ferry Goblin, which also withdraws your consent for that permission.</li>
+  <li><b>Location and notifications:</b> turn off any time in iOS Settings → Ferry Goblin, which also withdraws your consent for that permission.</li>
   <li><b>Delete everything:</b> in the app, go to the Account tab → Delete my account. That erases your alerts, home address, settings, trip history and stats on your phone, and deletes your device ID, notification token and trips from our server. You can also email us to ask.</li>
   <li><b>Delete your data:</b> delete a trip in the app, or delete the app to remove what's stored on your device. To have us delete any data we hold about you, email us at the address below and we'll do so within 45 days, except for records we must keep by law.</li>
   <li><b>Access or correct:</b> ask us what we hold about you, and we'll send it or fix it.</li>
